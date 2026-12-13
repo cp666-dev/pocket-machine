@@ -1,42 +1,18 @@
 const rate = 44100,
   names = ["Kick", "Snare", "Clap", "Hi-hat", "Open hat", "Perc"],
   colors = ["#ff724d", "#ffa75b", "#f5d56f", "#81dcb8", "#72bef5", "#b29af3"],
-  kits = ["Analog 80", "Dusty Tape", "Club 909", "Glass FM"];
-const sin = (x) => Math.sin(2 * Math.PI * x);
-function synth(row, kit, tone) {
-  let seed = 883,
-    low = 0,
-    last = 0;
-  const data = new Float32Array(rate * 0.8),
-    pitch = [1, 0.84, 1.13, 1.42][kit] * 2 ** ((tone - 50) / 180);
-  for (let i = 0; i < data.length; i++) {
-    const t = (i / rate) * pitch,
-      n = (seed = (seed * 16807) % 2147483647) / 1073741824 - 1;
-    low += 0.37 * (n - low);
-    const high = n - last;
-    last = n;
-    const env = (s) => Math.exp(-t / s),
-      bell = (f, m) => sin(f * t + m * (1 - env(0.023)));
-    let x = [
-      0.74 * bell(49, 2.6) * env(0.17) + 0.23 * n * env(0.003),
-      (0.44 * bell(181, 0.85) + 0.17 * sin(334 * t)) * env(0.064) +
-        0.52 * (n - low) * env(0.092),
-      0.42 *
-        (n - low) *
-        (env(0.12) + 1.5 * Math.exp(-(t % 0.012) / 0.004) * (t < 0.036)),
-      0.22 * high * env(0.032),
-      0.17 * (high + 0.3 * sin(6211 * t) * sin(4353 * t)) * env(0.15),
-      0.45 * bell(407, 1.1) * env(0.067) +
-        0.21 * sin(628 * t) * env(0.041) +
-        0.19 * n * env(0.007),
-    ][row];
-    if (kit === 3)
-      x += 0.16 * sin(330 * t + sin(576 * t) * env(0.1)) * env(0.15);
-    data[i] =
-      Math.tanh(x * [1, 1.7, 1.35, 1][kit]) *
-      Math.min(1, i / 14, (data.length - i) / 600);
-  }
-  return data;
+  kits = ["Break Room", "Fischer 808", "Club Press", "Palm Springs"];
+function sampleVoice(row, kit, tone) {
+  const raw = drumBank[kit][row],
+    speed = 2 ** ((tone - 50) / 190);
+  return Float32Array.from(
+    { length: Math.floor((raw.length - 1) / speed) },
+    (_, i) => {
+      const pos = i * speed,
+        n = Math.floor(pos);
+      return (raw[n] + (raw[n + 1] - raw[n]) * (pos - n)) / 32768;
+    },
+  );
 }
 function events() {
   let list = [];
@@ -60,15 +36,37 @@ function events() {
 }
 function render(voice) {
   let mix = new Float32Array(Math.round((rate * 240) / state.bpm));
-  for (let { r, time, gain } of events()) {
+  const hits = events();
+  for (let { r, time, gain } of hits) {
     if (voice !== undefined && voice !== r) continue;
     let start = Math.round(time * rate);
-    samples[r].forEach((x, i) => (mix[(start + i) % mix.length] += x * gain));
+    let end = samples[r].length;
+    if (r === 4) {
+      for (const hat of hits.filter((h) => h.r === 3)) {
+        let distance =
+          (Math.round(hat.time * rate) - start + mix.length) % mix.length;
+        if (distance > rate * 0.03) end = Math.min(end, distance + 280);
+      }
+    }
+    for (let i = 0; i < end; i++)
+      mix[(start + i) % mix.length] +=
+        samples[r][i] * gain * Math.min(1, (end - i) / 280);
+  }
+  if (voice === undefined && state.glue) {
+    // Warm up the detector for one cycle so the release crosses the loop boundary.
+    let env = 0;
+    for (let i = 0; i < mix.length * 2; i++) {
+      const n = i % mix.length,
+        x = mix[n];
+      env += (Math.abs(x) - env) * (Math.abs(x) > env ? 0.004 : 0.00022);
+      if (i >= mix.length)
+        mix[n] = x * (0.38 + 0.95 * Math.min(1, (0.113 / env) ** 0.72));
+    }
   }
   return mix.map((x) =>
     voice !== undefined
       ? x * 0.62
-      : Math.tanh(x * (0.96 + state.drive * 0.032)) * 0.91,
+      : Math.tanh(x * (1.05 + state.drive * 0.015)) * 0.91,
   );
 }
 function wav(voice) {
@@ -166,7 +164,7 @@ let ctx,
 function refresh() {
   const key = state.kit + "/" + state.tone;
   if (stamp !== key) {
-    samples = names.map((_, i) => synth(i, state.kit, state.tone));
+    samples = names.map((_, i) => sampleVoice(i, state.kit, state.tone));
     stamp = key;
   }
   if (source) start();

@@ -1,6 +1,6 @@
 # Pocket
 
-Six synthesized drum voices, two pattern banks and a one-bar loop. Space plays or pauses. Drag to paint, Shift-click to accent. Click a voice to audition it. Switching presets replaces both banks. Undo restores them.
+Six sample-based drum voices, two pattern banks and a one-bar loop. Space plays or pauses. Drag to paint, Shift-click to accent. Click a voice to audition it. Switching presets replaces both banks. Undo restores them.
 
 ![Pocket](screenshot.png)
 
@@ -23,3 +23,7 @@ Web Audio previews a circular buffer at 44.1 kHz. The WAV uses the same mix and 
 ## Spark
 
 The desktop check observes authorized, installed plug-ins. This does not establish subscription billing status. The web preference is self-reported. The monthly cart uses the Golden Ears and Vocal Doctor partner campaign with subId1=com.cp.pocket. Confirm production attribution with the partner before distribution.
+
+## Samples
+
+The four kits in bank.js contain 44.1 kHz mono 16-bit PCM one-shots, trimmed, gain-balanced and layered from the [Clipabay Free Drum Kit](https://clipabay.com/free-drum-kit) by Black Ribbon Studios and [TR-808 recordings](https://github.com/tidalcycles/sounds-tr808-fischer) by Michael Fischer. Both collections are CC0. Licence files are in licenses/. Pocket glue is a native parallel compressor on the mixed output only.

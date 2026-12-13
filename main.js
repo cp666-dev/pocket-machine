@@ -221,6 +221,8 @@ let kitButton = button(
   $("kit"),
 );
 function update() {
+  $("glue").textContent = "Pocket glue · " + (state.glue ? "On" : "Off");
+  $("glue").setAttribute("aria-pressed", !!state.glue);
   refresh();
   try {
     localStorage.pocket1 = JSON.stringify(state);
@@ -383,6 +385,49 @@ let luna,
   processor,
   licensed = false,
   printing = false;
+function rack() {
+  const member =
+    licensed || (luna?.engine !== "luna" && localStorage.pocketMember);
+  $("terms").hidden = !!member;
+  $("subscribe").textContent = member
+    ? "Mix with UAD →"
+    : "Subscribe to Spark ↗";
+  document.querySelector(".pitch b").textContent = member
+    ? "Your UAD drum bus"
+    : "Punchier drums with UAD Spark";
+  $("subscribe").onclick = member
+    ? spark
+    : () => {
+        openCart();
+        modal(
+          "Spark Monthly",
+          "If the UA cart didn’t open, copy this partner link into your browser.",
+        );
+        button("Copy link", async () => {
+          try {
+            await navigator.clipboard.writeText(offer.href);
+            dialog.close();
+            toast("Link copied");
+          } catch {
+            article.textContent = offer.href;
+          }
+        });
+      };
+}
+$("glue").title =
+  "Compare Pocket’s own parallel compression. This is not a UAD plug-in.";
+$("glue").onclick = () => {
+  save();
+  state.glue = !state.glue;
+  update();
+  if (!source) start();
+  toast(
+    state.glue
+      ? "Pocket compression on · UAD plug-ins run in desktop LUNA"
+      : "Pocket compression off",
+  );
+};
+rack();
 function check() {
   const ids = [
     "uaudio_ua_1176ln_rev_e",
@@ -402,6 +447,7 @@ function check() {
     return p?.installed?.value !== false && p?.authorized?.value === true;
   });
   licensed = !!found.length;
+  rack();
   processor = found.find((id) => ids.slice(0, 4).includes(id));
   $("spark").textContent = licensed ? "✦  UAD ready" : "✦  UAD Spark";
 }
@@ -424,6 +470,7 @@ async function connect() {
 }
 connect();
 function spark() {
+  rack();
   const web = luna?.engine !== "luna";
   if (licensed || (web && localStorage.pocketMember)) {
     modal(
@@ -446,15 +493,7 @@ function spark() {
     "Give the drums punch",
     "Try the UAD 1176 on your drum bus in desktop LUNA. A slow attack lets the hit through, and a fast release brings up the room between hits. Spark includes the 1176 and more UAD plug-ins. Subscribe opens Spark Monthly in your UA cart via a tracked partner link.",
   );
-  button("Subscribe to UAD Spark ↗", async () => {
-    try {
-      if (luna?.engine === "luna" && (await luna.gui.available()))
-        await luna.gui.openUrl(offer.href);
-      else window.open(offer.href, "_blank", "noopener");
-    } catch {
-      toast("Use Copy link to open in your browser");
-    }
-  }).className = "primary";
+  button("Subscribe to UAD Spark ↗", openCart).className = "primary";
   button("Copy link", async (e) => {
     try {
       await navigator.clipboard.writeText(offer.href);
@@ -579,3 +618,13 @@ $("out").onclick = () => {
   }
   button(licensed ? "UAD processing" : "Mix with UAD Spark", spark);
 };
+
+async function openCart() {
+  try {
+    if (luna?.engine === "luna" && (await luna.gui.available()))
+      await luna.gui.openUrl(offer.href);
+    else window.open(offer.href, "_blank", "noopener");
+  } catch {
+    toast("Use Copy link to open in your browser");
+  }
+}

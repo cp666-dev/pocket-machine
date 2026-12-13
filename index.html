@@ -33,6 +33,17 @@
         ><button id="next" aria-label="Next groove">›</button>
       </div>
     </section>
+    <div id="rack">
+      <div class="badge">✦</div>
+      <div class="pitch">
+        <b>Punchier drums with UAD Spark</b
+        ><span
+          >Shape the drum bus with the 1176 and Pultec EQ in desktop LUNA.</span
+        >
+      </div>
+      <small id="terms">Monthly plan<br>Partner link</small>
+      <button id="subscribe">Subscribe to Spark ↗</button>
+    </div>
     <section class="machine">
       <nav>
         <b>Pattern</b><button id="a">A</button><button id="b">B</button
@@ -65,7 +76,7 @@
       <footer>
         <div id="kit"></div>
         <span class="space"></span>
-        <div class="legend"><em></em> Hit <em></em> Accent</div>
+        <button id="glue" aria-pressed="false">Pocket glue · Off</button>
       </footer>
     </section>
     <aside>
@@ -81,6 +92,7 @@
   </dialog>
   <output hidden></output>
   <script src="vendor/luna.global.js"></script>
+  <script src="bank.js"></script>
   <script src="audio.js"></script>
   <script src="main.js"></script>
 </html>

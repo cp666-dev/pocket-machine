@@ -630,3 +630,121 @@ output {
     margin: 16px 4px;
   }
 }
+#rack {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 22px;
+  border: 1px solid #966b46;
+  border-radius: 15px;
+  margin: 0 0 16px;
+  background: linear-gradient(105deg, #432a20, #2d2321 56%, #503425);
+  box-shadow: inset 0 1px #ffffff12;
+}
+.badge {
+  color: #ffb271;
+  font-size: 34px;
+}
+.pitch {
+  flex: 1;
+}
+.pitch b {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  color: #fff4e4;
+}
+.pitch span {
+  display: block;
+  font-size: 13px;
+  color: #edcbba;
+  margin-top: 4px;
+}
+#subscribe {
+  background: linear-gradient(110deg, #ffd49c, #ff905a);
+  color: #2c160d;
+  height: 42px;
+  font-weight: 750;
+  font-size: 15px;
+  box-shadow: 0 2px 12px #ff854022;
+}
+#glue {
+  background: #211c1b;
+  color: #ffd5b1;
+  border: 1px solid #87624a;
+  box-shadow: none;
+  width: 154px;
+}
+#glue[aria-pressed="true"] {
+  background: #ffcb94;
+  color: #211c1b;
+}
+@media (max-width: 850px) {
+  #rack {
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 8px;
+  }
+  .badge {
+    display: none;
+  }
+  .pitch {
+    flex-basis: 100%;
+  }
+  #subscribe,
+  #glue {
+    flex: 1;
+    width: auto;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .pitch span {
+    font-size: 12px;
+  }
+}
+@media (min-width: 851px) and (max-height: 940px) {
+  main {
+    margin: 10px auto;
+  }
+  header {
+    margin-bottom: 12px;
+  }
+  .deck {
+    padding-block: 12px;
+    margin-bottom: 13px;
+  }
+  .machine {
+    padding-block: 16px;
+  }
+  nav {
+    margin-bottom: 12px;
+  }
+  footer {
+    padding-top: 14px;
+    margin-top: 17px;
+  }
+  .pad {
+    height: clamp(30px, 5.5vh, 52px);
+  }
+  aside {
+    margin: 12px 4px;
+  }
+}
+#terms {
+  color: #f5c2a5;
+  line-height: 1.45;
+  text-align: right;
+}
+@media (max-width: 1050px) {
+  footer {
+    gap: 2%;
+  }
+}
+@media (max-width: 930px) {
+  footer {
+    flex-wrap: wrap;
+  }
+}
+article {
+  overflow-wrap: anywhere;
+}
