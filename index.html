@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Pocket · Groove Machine</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div class="brand"><i></i>Pocket</div>
+      <small>RHYTHM<br />COMPOSER</small><span class="space"></span
+      ><button id="help" aria-label="Quick guide">?</button
+      ><button id="spark">✦ &nbsp; UAD Spark</button
+      ><button id="out">Export ↗</button>
+    </header>
+    <section class="deck">
+      <button id="play" title="Play / pause (Space)" aria-label="Play">▶</button
+      ><button id="stop" aria-label="Stop">■</button>
+      <label class="tempo"
+        ><input
+          id="bpm"
+          type="number"
+          min="50"
+          max="200"
+          value="94"
+        />BPM</label
+      >
+      <button id="tap">Tap</button>
+      <div class="screen">
+        <canvas></canvas>
+        <div><small id="genre"></small><button id="preset"></button></div>
+        <button id="prev" aria-label="Previous groove">‹</button
+        ><button id="next" aria-label="Next groove">›</button>
+      </div>
+    </section>
+    <section class="machine">
+      <nav>
+        <b>Pattern</b><button id="a">A</button><button id="b">B</button
+        ><button id="copy" title="Copy current pattern to the other bank">
+          A → B</button
+        ><span class="space"></span><button id="undo" title="Undo">↶</button
+        ><button id="clear">Clear</button
+        ><button id="vary">
+          <svg viewBox="0 0 20 20">
+            <rect
+              x="2"
+              y="2"
+              width="16"
+              height="16"
+              rx="4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3"
+              d="M6 6h.1M10 10h.1M14 14h.1"
+            /></svg
+          >Variation
+        </button>
+      </nav>
+      <div id="grid"></div>
+      <footer>
+        <div id="kit"></div>
+        <span class="space"></span>
+        <div class="legend"><em></em> Hit <em></em> Accent</div>
+      </footer>
+    </section>
+    <aside>
+      <span id="status">Connecting to LUNA…</span
+      ><span class="space"></span>SPACE &nbsp; Play &nbsp; · &nbsp; SHIFT +
+      CLICK &nbsp; Accent &nbsp; · &nbsp; DRAG &nbsp; Paint
+    </aside>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close">×</button>
+    <h2></h2>
+    <article></article>
+  </dialog>
+  <output hidden></output>
+  <script src="vendor/luna.global.js"></script>
+  <script src="audio.js"></script>
+  <script src="main.js"></script>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pocket",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "web": "ua-builder eject-wasm --out ../pocket-web",
+    "pack": "ua-builder pack",
+    "postinstall": "mkdir -p vendor && cp node_modules/@uaudio/luna-builder-sdk/dist/luna.global.js vendor/"
+  },
+  "devDependencies": {
+    "@uaudio/luna-builder-sdk": "file:../../../Library/Application Support/LUNA Builder SDK"
+  }
+}
