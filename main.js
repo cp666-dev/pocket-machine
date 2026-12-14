@@ -373,6 +373,8 @@ function draw(force) {
   }
 }
 function frame() {
+  const meter = $("level");
+  meter.value = Math.max(meterPeak(), meter.value * 0.9);
   draw();
   requestAnimationFrame(frame);
 }
@@ -453,7 +455,11 @@ function check() {
 }
 async function connect() {
   try {
-    luna = await Luna.connect();
+    luna = await PocketEngine.connect(
+      Luna,
+      location,
+      !!document.querySelector('meta[name="luna-engine"]'),
+    );
     $("status").textContent =
       luna.engine === "luna" ? "LUNA connected" : "LUNA WASM connected";
     if (luna.engine === "luna") {
@@ -574,7 +580,7 @@ async function printLoop(plugin, stems = false) {
         stopTick: Luna.TICKS_PER_BEAT * 4,
         sourceStopNs: file.length.value,
       });
-      if (plugin) await track.insert(plugin);
+      if (plugin && luna.engine === "luna") await track.insert(plugin);
     }
     await session.save({ label: "Pocket loop" });
     modal(

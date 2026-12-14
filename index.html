@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
+  <link rel="icon" href="icon.png" /><meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>Pocket · Groove Machine</title
@@ -41,7 +41,7 @@
           >Shape the drum bus with the 1176 and Pultec EQ in desktop LUNA.</span
         >
       </div>
-      <small id="terms">Monthly plan<br>Partner link</small>
+      <small id="terms">Monthly plan<br />Partner link</small>
       <button id="subscribe">Subscribe to Spark ↗</button>
     </div>
     <section class="machine">
@@ -80,7 +80,14 @@
       </footer>
     </section>
     <aside>
-      <span id="status">Connecting to LUNA…</span
+      <meter
+        id="level"
+        aria-label="Output peak"
+        min="0"
+        max="1"
+        value="0"
+      ></meter
+      ><span id="status">Connecting to LUNA…</span
       ><span class="space"></span>SPACE &nbsp; Play &nbsp; · &nbsp; SHIFT +
       CLICK &nbsp; Accent &nbsp; · &nbsp; DRAG &nbsp; Paint
     </aside>
@@ -94,5 +101,6 @@
   <script src="vendor/luna.global.js"></script>
   <script src="bank.js"></script>
   <script src="audio.js"></script>
+  <script src="engine.js"></script>
   <script src="main.js"></script>
 </html>

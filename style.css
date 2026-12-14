@@ -748,3 +748,11 @@ output {
 article {
   overflow-wrap: anywhere;
 }
+#level {
+  width: 68px;
+  height: 10px;
+  accent-color: #81dcb8;
+}
+#level::-webkit-meter-optimum-value {
+  background: #81dcb8;
+}

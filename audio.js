@@ -174,13 +174,26 @@ function position() {
     ? ((((ctx.currentTime - origin) / source.buffer.duration) % 1) + 1) % 1
     : paused;
 }
+let analyser, waveform;
+function meterPeak() {
+  if (!analyser) return 0;
+  analyser.getFloatTimeDomainData(waveform);
+  let peak = 0;
+  for (const value of waveform) peak = Math.max(peak, Math.abs(value));
+  return peak;
+}
 function sound(data) {
   ctx ??= new AudioContext();
   ctx.resume();
+  if (!analyser) {
+    analyser = ctx.createAnalyser();
+    waveform = new Float32Array(analyser.fftSize);
+    analyser.connect(ctx.destination);
+  }
   const node = ctx.createBufferSource();
   node.buffer = ctx.createBuffer(1, data.length, rate);
   node.buffer.copyToChannel(data, 0);
-  node.connect(ctx.destination);
+  node.connect(analyser);
   return node;
 }
 function start() {
@@ -190,7 +203,7 @@ function start() {
     now = ctx.currentTime;
   node.disconnect();
   node.level = ctx.createGain();
-  node.connect(node.level).connect(ctx.destination);
+  node.connect(node.level).connect(analyser);
   if (source) {
     fadeOut();
     node.level.gain.setValueAtTime(0, now);

@@ -27,3 +27,9 @@ The desktop check observes authorized, installed plug-ins. This does not establi
 ## Samples
 
 The four kits in bank.js contain 44.1 kHz mono 16-bit PCM one-shots, trimmed, gain-balanced and layered from the [Clipabay Free Drum Kit](https://clipabay.com/free-drum-kit) by Black Ribbon Studios and [TR-808 recordings](https://github.com/tidalcycles/sounds-tr808-fischer) by Michael Fischer. Both collections are CC0. Licence files are in licenses/. Pocket glue is a native parallel compressor on the mixed output only.
+
+## Universe sites
+
+The latest release includes Pocket.lunaaddon. Serve the extracted files under /sites/com.cp.pocket/ with COOP same-origin and COEP require-corp. Hosted HTTPS pages discover major version 1 from /apps/luna/wasm/latest.json and fall back to 1_0_0_17. Desktop, local and ejected pages retain SDK selection. Run npm test for routing tests.
+
+Before releasing, use a clean Chrome profile with LUNA closed and the raw release files behind the staging origin. Verify both discovery and an unavailable latest.json, check that playback moves the output meter, and print separate tracks. Confirm the archive contains the session. Check the live URL again after deployment.
